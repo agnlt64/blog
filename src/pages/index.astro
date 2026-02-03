@@ -1,6 +1,6 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import Article from "../components/article.astro";
+import PageLayout from "layouts/PageLayout.astro";
+import Article from "components/article.astro";
 import { getCollection } from "astro:content";
 
 const page = parseInt(Astro.url.searchParams.get("page") || "1");

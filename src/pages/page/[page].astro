@@ -4,152 +4,163 @@ import Article from "components/article.astro";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
-	const articlesPerPage = 10;
-	const allArticles = await getCollection("articles");
-	const sortedArticles = allArticles.sort(
-		(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-	);
-	
-	const totalPages = Math.ceil(sortedArticles.length / articlesPerPage);
-	
-	return Array.from({ length: totalPages }, (_, i) => {
-		const page = i + 1;
-		const startIndex = i * articlesPerPage;
-		const endIndex = startIndex + articlesPerPage;
-		
-		return {
-			params: { page: String(page) },
-			props: {
-				articles: sortedArticles.slice(startIndex, endIndex),
-				currentPage: page,
-				totalPages,
-			},
-		};
-	});
+  const articlesPerPage = 10;
+  const allArticles = await getCollection("articles");
+  const sortedArticles = allArticles.sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  );
+
+  const totalPages = Math.ceil(sortedArticles.length / articlesPerPage);
+
+  return Array.from({ length: totalPages }, (_, i) => {
+    const page = i + 1;
+    const startIndex = i * articlesPerPage;
+    const endIndex = startIndex + articlesPerPage;
+
+    return {
+      params: { page: String(page) },
+      props: {
+        articles: sortedArticles.slice(startIndex, endIndex),
+        currentPage: page,
+        totalPages,
+      },
+    };
+  });
 }
 
 const { articles, currentPage, totalPages } = Astro.props;
 ---
 
 <PageLayout>
-	<div class="title-container">
-		<h1>Welcome to my blog!</h1>
-		<p>
-			This blog is a mainly support for my <a
-				href="https://youtube.com/@agnlt"
-				target="_blank">YoutTube channel</a
-			>. I write articles about various topics, such as C programming or
-			webdev with Python and Flask. Even if you don't watch my videos, you
-			can check out some articles, you may learn a thing or two!
-		</p>
-	</div>
+  <div class="title-container">
+    <h1>Welcome to my blog!</h1>
+    <p>
+      This blog is a mainly support for my <a
+        href="https://youtube.com/@agnlt"
+        target="_blank">YoutTube channel</a
+      >. I write articles about various topics, such as C programming or webdev
+      with Python and Flask. Even if you don't watch my videos, you can check
+      out some articles, you may learn a thing or two!
+    </p>
+  </div>
 
-	<div class="articles-list">
-		{
-			articles.map((article) => (
-				<Article
-					title={article.data.title}
-					date={article.data.date}
-					tags={article.data.tags}
-					description={article.data.description}
-					slug={article.slug}
-				/>
-			))
-		}
-	</div>
+  <div class="articles-list">
+    {
+      articles.map((article) => (
+        <Article
+          title={article.data.title}
+          date={article.data.date}
+          tags={article.data.tags}
+          description={article.data.description}
+          slug={article.slug}
+        />
+      ))
+    }
+  </div>
 
-	<div class="pagination">
-		{currentPage > 1 && (
-			<a 
-				href={currentPage === 2 ? "/" : `/page/${currentPage - 1}`} 
-				class="pagination-link"
-			>
-				← Previous
-			</a>
-		)}
-		<div class="pagination-pages">
-			{Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
-				pageNum === currentPage ? (
-					<span class="pagination-number active">{pageNum}</span>
-				) : (
-					<a href={pageNum === 1 ? "/" : `/page/${pageNum}`} class="pagination-number">{pageNum}</a>
-				)
-			))}
-		</div>
-		{currentPage < totalPages && (
-			<a href={`/page/${currentPage + 1}`} class="pagination-link">
-				Next →
-			</a>
-		)}
-	</div>
+  <div class="pagination">
+    {
+      currentPage > 1 && (
+        <a
+          href={currentPage === 2 ? "/" : `/page/${currentPage - 1}`}
+          class="pagination-link"
+        >
+          ← Previous
+        </a>
+      )
+    }
+    <div class="pagination-pages">
+      {
+        Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) =>
+          pageNum === currentPage ? (
+            <span class="pagination-number active">{pageNum}</span>
+          ) : (
+            <a
+              href={pageNum === 1 ? "/" : `/page/${pageNum}`}
+              class="pagination-number"
+            >
+              {pageNum}
+            </a>
+          ),
+        )
+      }
+    </div>
+    {
+      currentPage < totalPages && (
+        <a href={`/page/${currentPage + 1}`} class="pagination-link">
+          Next →
+        </a>
+      )
+    }
+  </div>
 </PageLayout>
 
 <style>
-	.title-container {
-		margin-bottom: 1rem;
-		p {
-			color: #888;
-			a {
-				font-style: italic;
-				color: inherit;
-			}
-		}
-	}
+  .title-container {
+    margin-bottom: 1rem;
+    p {
+      color: #888;
+      a {
+        font-style: italic;
+        color: inherit;
+      }
+    }
+  }
 
-	h1 {
-		margin-bottom: 2rem;
-	}
+  h1 {
+    margin-bottom: 2rem;
+  }
 
-	.articles-list {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-	}
+  .articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
 
-	.pagination {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: 1.5rem;
-		margin-top: 3rem;
-		padding: 2rem 0;
-	}
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 2rem 0;
+  }
 
-	.pagination-pages {
-		display: flex;
-		gap: 0.5rem;
-	}
+  .pagination-pages {
+    display: flex;
+    gap: 0.5rem;
+  }
 
-	.pagination-number {
-		padding: 0.5rem 0.75rem;
-		background-color: var(--accent);
-		color: var(--fg);
-		text-decoration: none;
-		border-radius: 4px;
-		transition: background-color 0.3s ease;
-		min-width: 2.5rem;
-		text-align: center;
-	}
+  .pagination-number {
+    padding: 0.5rem 0.75rem;
+    background-color: var(--accent);
+    color: var(--fg);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    min-width: 2.5rem;
+    text-align: center;
+  }
 
-	.pagination-number:hover {
-		background-color: var(--hover);
-	}
+  .pagination-number:hover {
+    background-color: var(--hover);
+  }
 
-	.pagination-number.active {
-		background-color: var(--fg);
-		color: var(--bg);
-	}
+  .pagination-number.active {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
 
-	.pagination-link {
-		padding: 0.5rem 1rem;
-		background-color: var(--accent);
-		color: var(--fg);
-		text-decoration: none;
-		border-radius: 4px;
-		transition: background-color 0.3s ease;
-	}
+  .pagination-link {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: var(--fg);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
 
-	.pagination-link:hover {
-		background-color: var(--hover);
-	}
+  .pagination-link:hover {
+    background-color: var(--hover);
+  }
 </style>

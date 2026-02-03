@@ -3,21 +3,16 @@ import PageLayout from "layouts/PageLayout.astro";
 import Article from "components/article.astro";
 import { getCollection } from "astro:content";
 
-const page = parseInt(Astro.url.searchParams.get("page") || "1");
-const articlesPerPage = 10;
-
 // Get all articles and sort by date (most recent first)
 const allArticles = await getCollection("articles");
 const sortedArticles = allArticles.sort(
 	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 
-// Calculate pagination
-const totalArticles = sortedArticles.length;
-const totalPages = Math.ceil(totalArticles / articlesPerPage);
-const startIndex = (page - 1) * articlesPerPage;
-const endIndex = startIndex + articlesPerPage;
-const paginatedArticles = sortedArticles.slice(startIndex, endIndex);
+// For the home page, show first 10 articles
+const articlesPerPage = 10;
+const paginatedArticles = sortedArticles.slice(0, articlesPerPage);
+const totalPages = Math.ceil(sortedArticles.length / articlesPerPage);
 ---
 
 <PageLayout>
@@ -50,24 +45,22 @@ const paginatedArticles = sortedArticles.slice(startIndex, endIndex);
 	{
 		totalPages > 1 && (
 			<div class="pagination">
-				{page > 1 && (
-					<a href={`/?page=${page - 1}`} class="pagination-link">
-						← Previous
-					</a>
-				)}
-				<span class="pagination-info">
-					Page {page} of {totalPages}
-				</span>
-				{page < totalPages && (
-					<a href={`/?page=${page + 1}`} class="pagination-link">
-						Next →
-					</a>
-				)}
+				<div class="pagination-pages">
+					{Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+						pageNum === 1 ? (
+							<span class="pagination-number active">{pageNum}</span>
+						) : (
+							<a href={`/page/${pageNum}`} class="pagination-number">{pageNum}</a>
+						)
+					))}
+				</div>
+				<a href="/page/2" class="pagination-link">
+					Next →
+				</a>
 			</div>
 		)
 	}
 </PageLayout>
-
 <style>
 	.title-container {
 		margin-bottom: 1rem;
@@ -95,6 +88,31 @@ const paginatedArticles = sortedArticles.slice(startIndex, endIndex);
 		padding: 2rem 0;
 	}
 
+	.pagination-pages {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.pagination-number {
+		padding: 0.5rem 0.75rem;
+		background-color: var(--accent);
+		color: var(--fg);
+		text-decoration: none;
+		border-radius: 4px;
+		transition: background-color 0.3s ease;
+		min-width: 2.5rem;
+		text-align: center;
+	}
+
+	.pagination-number:hover {
+		background-color: var(--hover);
+	}
+
+	.pagination-number.active {
+		background-color: var(--fg);
+		color: var(--bg);
+	}
+
 	.pagination-link {
 		padding: 0.5rem 1rem;
 		background-color: var(--accent);
@@ -106,10 +124,5 @@ const paginatedArticles = sortedArticles.slice(startIndex, endIndex);
 
 	.pagination-link:hover {
 		background-color: var(--hover);
-	}
-
-	.pagination-info {
-		color: #888;
-		font-size: 0.95rem;
 	}
 </style>

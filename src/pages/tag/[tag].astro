@@ -1,0 +1,82 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import Article from "../../components/article.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+	const allArticles = await getCollection('articles');
+	
+	// Get all unique tags
+	const allTags = [...new Set(allArticles.flatMap(article => article.data.tags))];
+	
+	// Generate a path for each tag
+	return allTags.map(tag => {
+		const filteredArticles = allArticles
+			.filter(article => article.data.tags.includes(tag))
+			.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+		
+		return {
+			params: { tag },
+			props: { articles: filteredArticles },
+		};
+	});
+}
+
+const { tag } = Astro.params;
+const { articles } = Astro.props;
+---
+
+<PageLayout>
+	<div class="tag-header">
+		<a href="/" class="back-link">← Back to all articles</a>
+		<h1>Articles tagged with "{tag}"</h1>
+		<p class="article-count">{articles.length} {articles.length === 1 ? 'article' : 'articles'} found</p>
+	</div>
+	
+	<div class="articles-list">
+		{articles.map((article) => (
+			<Article 
+				title={article.data.title}
+				date={article.data.date}
+				tags={article.data.tags}
+				description={article.data.description}
+				slug={article.slug}
+			/>
+		))}
+	</div>
+</PageLayout>
+
+<style>
+	.tag-header {
+		margin-bottom: 2rem;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 1rem;
+		color: #666;
+		text-decoration: none;
+		font-size: 0.9rem;
+		transition: color 0.3s ease;
+	}
+
+	.back-link:hover {
+		color: #333;
+	}
+
+	h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	.article-count {
+		color: #666;
+		font-size: 0.95rem;
+		margin-top: 0.5rem;
+	}
+
+	.articles-list {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+</style>

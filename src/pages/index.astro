@@ -3,13 +3,13 @@ import PageLayout from "../layouts/PageLayout.astro";
 import Article from "../components/article.astro";
 import { getCollection } from "astro:content";
 
-const page = parseInt(Astro.url.searchParams.get('page') || '1');
+const page = parseInt(Astro.url.searchParams.get("page") || "1");
 const articlesPerPage = 10;
 
 // Get all articles and sort by date (most recent first)
-const allArticles = await getCollection('articles');
-const sortedArticles = allArticles.sort((a, b) => 
-	b.data.date.getTime() - a.data.date.getTime()
+const allArticles = await getCollection("articles");
+const sortedArticles = allArticles.sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 
 // Calculate pagination
@@ -21,36 +21,63 @@ const paginatedArticles = sortedArticles.slice(startIndex, endIndex);
 ---
 
 <PageLayout>
-	<h1>Welcome to my blog!</h1>
-	
-	<div class="articles-list">
-		{paginatedArticles.map((article) => (
-			<Article 
-				title={article.data.title}
-				date={article.data.date}
-				tags={article.data.tags}
-				description={article.data.description}
-				slug={article.slug}
-			/>
-		))}
+	<div class="title-container">
+		<h1>Welcome to my blog!</h1>
+		<p>
+			This blog is a mainly support for my <a
+				href="https://youtube.com/@agnlt"
+				target="_blank">YoutTube channel</a
+			>. I write articles about various topics, such as C programming or
+			webdev with Python and Flask. Even if you don't watch my videos, you
+			can check out some articles, you may learn a thing or two!
+		</p>
 	</div>
 
-	{totalPages > 1 && (
-		<div class="pagination">
-			{page > 1 && (
-				<a href={`/?page=${page - 1}`} class="pagination-link">← Previous</a>
-			)}
-			<span class="pagination-info">Page {page} of {totalPages}</span>
-			{page < totalPages && (
-				<a href={`/?page=${page + 1}`} class="pagination-link">Next →</a>
-			)}
-		</div>
-	)}
+	<div class="articles-list">
+		{
+			paginatedArticles.map((article) => (
+				<Article
+					title={article.data.title}
+					date={article.data.date}
+					tags={article.data.tags}
+					description={article.data.description}
+					slug={article.slug}
+				/>
+			))
+		}
+	</div>
+
+	{
+		totalPages > 1 && (
+			<div class="pagination">
+				{page > 1 && (
+					<a href={`/?page=${page - 1}`} class="pagination-link">
+						← Previous
+					</a>
+				)}
+				<span class="pagination-info">
+					Page {page} of {totalPages}
+				</span>
+				{page < totalPages && (
+					<a href={`/?page=${page + 1}`} class="pagination-link">
+						Next →
+					</a>
+				)}
+			</div>
+		)
+	}
 </PageLayout>
 
 <style>
-	h1 {
-		margin-bottom: 2rem;
+	.title-container {
+		margin-bottom: 1rem;
+		p {
+			color: #888;
+			a {
+				font-style: italic;
+				color: inherit;
+			}
+		}
 	}
 
 	.articles-list {

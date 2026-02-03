@@ -37,6 +37,34 @@ const { title } = Astro.props as LayoutProps;
 		<main class="main-content">
 			<slot />
 		</main>
+		<footer class="footer">
+			<div class="footer-content">
+				<div class="footer-section">
+					<h3>Navigation</h3>
+					<ul>
+						<li><a href="/">Home</a></li>
+						<li><a href="https://agnlt64.xyz" target="_blank">Portfolio</a></li>
+					</ul>
+				</div>
+				<div class="footer-section">
+					<h3>Social</h3>
+					<ul>
+						<li><a href="https://github.com/agnlt64" target="_blank">GitHub</a></li>
+						<li><a href="https://youtube.com/@agnlt" target="_blank">YouTube</a></li>
+					</ul>
+				</div>
+				<div class="footer-section">
+					<h3>About</h3>
+					<ul>
+						<li><a href="mailto:contact@agnlt64.xyz">Contact</a></li>
+						<li><a href="/rss.xml">RSS Feed</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<p>&copy; {new Date().getFullYear()} agnlt64. All rights reserved.</p>
+			</div>
+		</footer>
 	</body>
 </html>
 
@@ -45,11 +73,74 @@ const { title } = Astro.props as LayoutProps;
 		width: 100%;
 		max-width: 900px;
 		padding: 3rem 2rem;
+		flex: 1;
+	}
+
+	.footer {
+		width: 100%;
+		background-color: var(--accent);
+		border-top: 1px solid var(--border);
+		margin-top: auto;
+	}
+
+	.footer-content {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 3rem 2rem 2rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 2rem;
+	}
+
+	.footer-section h3 {
+		font-size: 1rem;
+		margin-bottom: 1rem;
+		color: var(--fg);
+	}
+
+	.footer-section ul {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.footer-section a {
+		color: #888;
+		text-decoration: none;
+		transition: color 0.3s ease;
+		font-size: 0.9rem;
+	}
+
+	.footer-section a:hover {
+		color: var(--fg);
+	}
+
+	.footer-bottom {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 1.5rem 2rem;
+		border-top: 1px solid var(--border);
+		text-align: center;
+	}
+
+	.footer-bottom p {
+		color: #666;
+		font-size: 0.85rem;
 	}
 
 	@media (max-width: 768px) {
 		.main-content {
 			padding: 2rem 1rem;
+		}
+
+		.footer-content {
+			grid-template-columns: 1fr;
+			padding: 2rem 1rem 1rem;
+		}
+
+		.footer-bottom {
+			padding: 1.5rem 1rem;
 		}
 	}
 </style>

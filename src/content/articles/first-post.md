@@ -5,8 +5,6 @@ tags: ["astro", "web-development", "javascript"]
 description: "Learn how to build fast websites with Astro"
 ---
 
-# Getting Started with Astro
-
 Astro is a modern static site builder that delivers lightning-fast performance. It allows you to use your favorite JavaScript framework while shipping zero JavaScript by default.
 
 ## Key Features

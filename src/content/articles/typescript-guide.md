@@ -5,8 +5,6 @@ tags: ["typescript", "javascript", "programming"]
 description: "Master TypeScript with this comprehensive guide"
 ---
 
-# A Comprehensive Guide to TypeScript
-
 TypeScript adds static typing to JavaScript, making your code more robust and maintainable.
 
 ## Why TypeScript?

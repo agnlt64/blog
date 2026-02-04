@@ -18,7 +18,9 @@ const formattedDate = new Date(date).toLocaleDateString("en-US", {
 
 <article class="article">
   <div class="article-content">
-    <h2 class="article-title">{title}</h2>
+    <a href={`/article/${slug}`} class="article-title-link">
+      <h2 class="article-title">{title}</h2>
+    </a>
     <time class="article-date">{formattedDate}</time>
     {description && <p class="article-description">{description}</p>}
     <div class="tags">
@@ -50,10 +52,19 @@ const formattedDate = new Date(date).toLocaleDateString("en-US", {
     gap: 0.5rem;
   }
 
+  .article-title-link {
+    text-decoration: none;
+  }
+
+  .article-title-link:hover .article-title {
+    opacity: 0.8;
+  }
+
   .article-title {
     margin: 0;
     font-size: 1.5rem;
     color: var(--fg);
+    transition: opacity 0.3s ease;
   }
 
   .article-date {

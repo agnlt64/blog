@@ -5,8 +5,6 @@ tags: ["css", "web-development", "design"]
 description: "Improve your CSS skills with these practical tips"
 ---
 
-# 10 CSS Tips for Better Layouts
-
 CSS has come a long way, and modern CSS provides powerful tools for creating beautiful layouts.
 
 ## Use Flexbox and Grid

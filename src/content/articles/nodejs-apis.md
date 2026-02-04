@@ -5,6 +5,4 @@ tags: ["nodejs", "javascript", "backend"]
 description: "Create robust APIs with Node.js"
 ---
 
-# Building APIs with Node.js
-
 Node.js is perfect for building fast and scalable APIs.

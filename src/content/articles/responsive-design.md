@@ -5,8 +5,6 @@ tags: ["css", "design", "web-development"]
 description: "Create websites that work on all devices"
 ---
 
-# Mastering Responsive Web Design
-
 Responsive design ensures your website looks great on devices of all sizes.
 
 ## Mobile First Approach

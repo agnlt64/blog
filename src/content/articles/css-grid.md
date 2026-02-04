@@ -5,6 +5,4 @@ tags: ["css", "design", "web-development"]
 description: "Advanced CSS Grid layouts"
 ---
 
-# Modern CSS Grid Techniques
-
 CSS Grid is the most powerful layout system in CSS.

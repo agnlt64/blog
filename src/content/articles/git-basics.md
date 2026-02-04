@@ -5,6 +5,4 @@ tags: ["git", "version-control", "tutorial"]
 description: "Master Git for better collaboration"
 ---
 
-# Understanding Git and Version Control
-
 Git is essential for modern software development.

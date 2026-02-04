@@ -5,6 +5,4 @@ tags: ["javascript", "testing", "tutorial"]
 description: "Write better tests for your JavaScript code"
 ---
 
-# Testing JavaScript Applications
-
 Testing ensures your code works as expected and prevents regressions.

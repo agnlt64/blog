@@ -5,8 +5,6 @@ tags: ["javascript", "programming", "tutorial"]
 description: "Essential JavaScript concepts for beginners"
 ---
 
-# JavaScript Basics Every Developer Should Know
-
 JavaScript is the language of the web. Understanding its core concepts is essential for any web developer.
 
 ## Variables and Data Types
